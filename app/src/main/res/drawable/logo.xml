@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#14213D"
+        android:pathData="M18,0H54A18,18 0 0 1 72,18V54A18,18 0 0 1 54,72H18A18,18 0 0 1 0,54V18A18,18 0 0 1 18,0Z" />
+    <group
+        android:translateX="-18"
+        android:translateY="-19">
+        <!-- Bocadillo con los colores de las cuatro categorías -->
+        <group>
+            <clip-path android:pathData="M40,29H68A13,13 0 0 1 81,42V58A13,13 0 0 1 68,71H62L49,82V71H40A13,13 0 0 1 27,58V42A13,13 0 0 1 40,29Z" />
+            <path
+                android:fillColor="#FFC266"
+                android:pathData="M27,29h27v21h-27z" />
+            <path
+                android:fillColor="#F4B5F7"
+                android:pathData="M54,29h27v21h-27z" />
+            <path
+                android:fillColor="#8CCBFF"
+                android:pathData="M27,50h27v32h-27z" />
+            <path
+                android:fillColor="#97D898"
+                android:pathData="M54,50h27v32h-27z" />
+        </group>
+        <!-- Ojos y sonrisa -->
+        <path
+            android:pathData="M45,43V45M63,43V45M42,54Q54,66 66,54"
+            android:strokeWidth="5"
+            android:strokeColor="#14213D"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

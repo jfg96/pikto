@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">Mi Comunicación</string>
+    <string name="lema">Exprésate, elige, comunica</string>
+    <string name="volver">Volver</string>
+
+    <!-- Avisos -->
+    <string name="pregunta_salir">¿Salir sin guardar?</string>
+    <string name="aviso_salir">Perderás los cambios que has hecho.</string>
+    <string name="salir">Salir</string>
+    <string name="seguir">Seguir aquí</string>
+    <string name="perfil_guardado">Perfil guardado</string>
+    <string name="perfil_borrado">Perfil borrado</string>
+    <string name="pin_guardado">PIN guardado</string>
+    <string name="pictograma_guardado">Pictograma guardado</string>
+    <string name="pictograma_borrado">Pictograma borrado</string>
+
+    <!-- PIN -->
+    <string name="modo_cuidador">Modo cuidador</string>
+    <string name="escribe_pin">Escribe tu PIN</string>
+    <string name="pin_mal">PIN incorrecto</string>
+    <string name="entrar">Entrar</string>
+    <string name="pin_incorrecto">El PIN no es correcto. Inténtalo otra vez.</string>
+    <string name="nuevo_pin">Nuevo PIN</string>
+    <string name="explicacion_pin">Elige 4 cifras. Te las pediremos para entrar en el modo cuidador. Apúntalas, porque no se pueden recuperar.</string>
+    <string name="nuevo_pin_campo">PIN de 4 cifras</string>
+    <string name="repite_pin">Repite el PIN</string>
+    <string name="pin_distinto">Los dos PIN no coinciden.</string>
+
+    <!-- Perfiles -->
+    <string name="opciones">Opciones</string>
+    <string name="ayuda_pictogramas">Añade los tuyos con foto y voz</string>
+    <string name="ayuda_restringido">Evita salir de la app sin querer</string>
+    <string name="ayuda_restringido_si">Activado</string>
+    <string name="ayuda_pin">4 cifras para entrar aquí</string>
+    <string name="ayuda_creditos">Autor de los pictogramas</string>
+    <string name="perfiles">Perfiles</string>
+    <string name="anadir_perfil">Añadir perfil</string>
+    <string name="voz_mujer">Voz de mujer</string>
+    <string name="voz_hombre">Voz de hombre</string>
+    <string name="editar_a">Editar a %1$s</string>
+    <string name="perfil_nuevo">Perfil nuevo</string>
+    <string name="editar_perfil">Editar perfil</string>
+    <string name="nombre">Nombre</string>
+    <string name="voz">Voz</string>
+    <string name="hombre">Hombre</string>
+    <string name="mujer">Mujer</string>
+    <string name="tamano">Tamaño de los pictogramas</string>
+    <string name="normal">Normal</string>
+    <string name="grande">Grande</string>
+    <string name="muy_grande">Muy grande</string>
+    <string name="filas">Filas que se ven a la vez</string>
+    <string name="aviso_desplazar">Con estas opciones no caben los 16 pictogramas a la vez: habrá que deslizar el dedo para ver el resto.</string>
+    <string name="modo">Modo claro u oscuro</string>
+    <string name="automatico">Automático</string>
+    <string name="claro">Claro</string>
+    <string name="oscuro">Oscuro</string>
+    <string name="guardar">Guardar</string>
+    <string name="borrar_perfil">Borrar perfil</string>
+    <string name="pregunta_borrar">¿Borrar a %1$s?</string>
+    <string name="aviso_borrar">No se puede deshacer.</string>
+    <string name="borrar">Borrar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cambiar_pin">Cambiar PIN</string>
+
+    <!-- Pictogramas del cuidador -->
+    <string name="mis_pictogramas">Mis pictogramas</string>
+    <string name="anadir_pictograma">Añadir pictograma</string>
+    <string name="sin_pictogramas">Todavía no has añadido ninguno.</string>
+    <string name="borrar_a">Borrar %1$s</string>
+    <string name="pregunta_borrar_pictograma">¿Borrar «%1$s»?</string>
+    <string name="pictograma_nuevo">Pictograma nuevo</string>
+    <string name="paso_categoria">1. Categoría</string>
+    <string name="paso_palabra">2. Palabra</string>
+    <string name="palabra">Palabra que se lee</string>
+    <string name="paso_imagen">3. Imagen</string>
+    <string name="elegir_imagen">Elegir imagen</string>
+    <string name="cambiar_imagen">Cambiar imagen</string>
+    <string name="error_imagen">No se puede abrir esa imagen. Prueba con otra.</string>
+    <string name="paso_frase">4. Frase</string>
+    <string name="explicacion_frase">Graba la frase completa. Por ejemplo: «Me gustaría beber agua».</string>
+    <string name="grabar">Grabar</string>
+    <string name="parar">Parar de grabar</string>
+    <string name="repetir_grabacion">Volver a grabar</string>
+    <string name="escuchar">Escuchar</string>
+    <string name="error_microfono">No se puede usar el micrófono. Comprueba que no lo esté usando otra app.</string>
+    <string name="error_corto">No se ha grabado nada. Espera un momento antes de parar.</string>
+    <string name="sin_permiso">Hace falta permiso para usar el micrófono. Puedes darlo en los ajustes de Android, en el apartado de esta app.</string>
+    <string name="faltan_pasos">Completa los cuatro pasos para poder guardar.</string>
+
+    <!-- Uso restringido -->
+    <string name="uso_restringido">Uso restringido</string>
+    <string name="explicacion_restringido">Fija la app en la pantalla para que no se salga de ella sin querer. Se termina aquí mismo, con tu PIN.</string>
+    <string name="primera_vez">La primera vez</string>
+    <string name="explicacion_seguridad">En los ajustes de seguridad, busca «Fijar aplicación» y activa que pida el desbloqueo del dispositivo.</string>
+    <string name="empezar_restringido">Empezar uso restringido</string>
+    <string name="abrir_seguridad">Abrir ajustes de seguridad</string>
+    <string name="restringido_activado">Está activado: no se puede salir de la app.</string>
+    <string name="terminar_restringido">Terminar uso restringido</string>
+
+    <!-- Texto que pide ARASAAC en https://arasaac.org/terms-of-use -->
+    <string name="creditos">Créditos</string>
+    <string name="creditos_arasaac">Autor de los pictogramas: Sergio Palao. Origen: ARASAAC (http://www.arasaac.org). Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).</string>
+</resources>
