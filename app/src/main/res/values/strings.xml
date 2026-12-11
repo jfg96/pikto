@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Mi Comunicación</string>
+    <string name="app_name">Pikto</string>
     <string name="lema">Exprésate, elige, comunica</string>
     <string name="volver">Volver</string>
 
@@ -104,4 +104,5 @@
     <string name="creditos_arasaac">Autor de los pictogramas: Sergio Palao. Origen: ARASAAC (http://www.arasaac.org). Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).</string>
     <!-- El plan gratis de ElevenLabs pide citarlos -->
     <string name="creditos_voces">Voces creadas con ElevenLabs (elevenlabs.io): Sara Martin y Antonio.</string>
+    <string name="creditos_letra">Letra del nombre: Titan One, de Rodrigo Fuenzalida. Licencia: SIL Open Font License 1.1.</string>
 </resources>
