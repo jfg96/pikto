@@ -102,4 +102,6 @@
     <!-- Texto que pide ARASAAC en https://arasaac.org/terms-of-use -->
     <string name="creditos">Créditos</string>
     <string name="creditos_arasaac">Autor de los pictogramas: Sergio Palao. Origen: ARASAAC (http://www.arasaac.org). Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).</string>
+    <!-- El plan gratis de ElevenLabs pide citarlos -->
+    <string name="creditos_voces">Voces creadas con ElevenLabs (elevenlabs.io): Sara Martin y Antonio.</string>
 </resources>

@@ -178,6 +178,7 @@ fun PantallaRestringido(
 fun PantallaCreditos(alVolver: () -> Unit, modifier: Modifier = Modifier) {
     PantallaFormulario(stringResource(R.string.creditos), alVolver, modifier) {
         Texto(stringResource(R.string.creditos_arasaac))
+        Texto(stringResource(R.string.creditos_voces))
     }
 }
 
