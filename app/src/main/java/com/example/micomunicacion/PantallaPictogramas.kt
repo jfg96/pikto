@@ -281,8 +281,13 @@ fun PantallaNuevoPictograma(
                     foco.clearFocus() // Cierra el teclado para que no tape los botones
                     alAbrirGaleria()
                     galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }
+                },
+                // Al abrir la galería se sale de la app y la grabación se cortaría a medias
+                activado = !grabando
             )
+            if (grabando) {
+                Texto(stringResource(R.string.parar_para_imagen))
+            }
         }
 
         Grupo {

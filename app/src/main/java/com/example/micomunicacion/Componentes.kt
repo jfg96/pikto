@@ -242,10 +242,12 @@ fun BotonSecundario(
     texto: String,
     alTocar: () -> Unit,
     icono: Int? = null,
-    color: Color = MaterialTheme.colorScheme.primary
+    color: Color = MaterialTheme.colorScheme.primary,
+    activado: Boolean = true
 ) {
     OutlinedButton(
         onClick = alTocar,
+        enabled = activado,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp),
