@@ -80,6 +80,7 @@
     <string name="paso_frase">4. Frase</string>
     <string name="explicacion_frase">Graba la frase completa. Por ejemplo: «Me gustaría beber agua».</string>
     <string name="grabar">Grabar</string>
+    <string name="parar_para_imagen">Para la grabación para poder elegir la imagen.</string>
     <string name="grabando">Grabando… %1$d s</string>
     <string name="parar">Parar de grabar</string>
     <string name="repetir_grabacion">Volver a grabar</string>

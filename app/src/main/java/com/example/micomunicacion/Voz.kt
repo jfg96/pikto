@@ -28,7 +28,10 @@ class Voz(private val context: Context) {
         if (nuevo == null) {
             alTerminar() // El audio no se puede abrir
         } else {
-            nuevo.setOnCompletionListener { alTerminar() }
+            nuevo.setOnCompletionListener {
+                callar() // Al acabar, se libera el reproductor para no ocupar memoria
+                alTerminar()
+            }
             nuevo.start()
             reproductor = nuevo
         }
