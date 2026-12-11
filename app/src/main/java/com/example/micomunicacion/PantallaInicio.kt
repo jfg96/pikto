@@ -28,6 +28,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
@@ -103,8 +105,9 @@ fun Cabecera(alAbrirCuidador: () -> Unit) {
                 text = stringResource(R.string.app_name),
                 modifier = Modifier.semantics { heading() },
                 color = MaterialTheme.colorScheme.onBackground,
-                fontSize = if (esTableta()) 32.sp else 22.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = if (esTableta()) 40.sp else 28.sp,
+                // Letra propia solo para el nombre, como si fuera el logotipo
+                fontFamily = FontFamily(Font(R.font.titan_one))
             )
             Text(
                 text = stringResource(R.string.lema),
