@@ -1,3 +1,4 @@
+// Navegación entre pantallas y estado compartido de la app.
 package com.example.micomunicacion
 
 import android.app.ActivityManager
@@ -31,6 +32,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.example.micomunicacion.ui.theme.MiComunicacionTheme
 import kotlinx.coroutines.launch
 
+// Todas las pantallas de la app. Solo se ve una cada vez
 enum class Pantalla {
     INICIO,
     TABLERO,
@@ -59,11 +61,13 @@ fun App(ajustes: Ajustes, almacen: PictogramasPropios, voz: Voz) {
 
     val perfilElegido = perfiles.first { it.id == idElegido }
 
+    // Cambia el perfil en uso y lo guarda
     fun elegirPerfil(id: Int) {
         idElegido = id
         ajustes.guardarIdPerfilElegido(id)
     }
 
+    // Cambia la lista de perfiles y la guarda
     fun cambiarPerfiles(nuevos: List<Perfil>) {
         perfiles = nuevos
         ajustes.guardarPerfiles(nuevos)
@@ -77,6 +81,7 @@ fun App(ajustes: Ajustes, almacen: PictogramasPropios, voz: Voz) {
     val corrutinas = rememberCoroutineScope()
     val recursos = LocalResources.current
 
+    // Enseña un mensaje corto abajo. «texto» es el id de un texto de strings.xml
     fun avisar(texto: Int) {
         corrutinas.launch {
             mensajes.showSnackbar(recursos.getString(texto))

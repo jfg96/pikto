@@ -1,3 +1,4 @@
+// Pantalla de inicio con las cuatro categorías.
 package com.example.micomunicacion
 
 import androidx.compose.foundation.BorderStroke
@@ -28,6 +29,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
@@ -37,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.micomunicacion.ui.theme.AzulMarino
 import com.example.micomunicacion.ui.theme.MiComunicacionTheme
 
+// Primera pantalla: la cabecera y una tarjeta por categoría
 @Composable
 fun PantallaInicio(
     alAbrirCategoria: (Int) -> Unit,
@@ -103,8 +107,9 @@ fun Cabecera(alAbrirCuidador: () -> Unit) {
                 text = stringResource(R.string.app_name),
                 modifier = Modifier.semantics { heading() },
                 color = MaterialTheme.colorScheme.onBackground,
-                fontSize = if (esTableta()) 32.sp else 22.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = if (esTableta()) 40.sp else 28.sp,
+                // Letra propia solo para el nombre, como si fuera el logotipo
+                fontFamily = FontFamily(Font(R.font.titan_one))
             )
             Text(
                 text = stringResource(R.string.lema),
@@ -124,6 +129,7 @@ fun Cabecera(alAbrirCuidador: () -> Unit) {
     }
 }
 
+// Tarjeta grande del inicio que abre el tablero de una categoría. Vibra al tocarla
 @Composable
 fun TarjetaCategoria(
     categoria: Categoria,

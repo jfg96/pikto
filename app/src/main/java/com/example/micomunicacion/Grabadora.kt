@@ -1,3 +1,4 @@
+// Grabación con el micrófono de las frases de los pictogramas propios.
 package com.example.micomunicacion
 
 import android.content.Context
@@ -53,6 +54,7 @@ class Grabadora(private val context: Context) {
         }
     }
 
+    // Libera el micrófono para que otras apps puedan usarlo
     fun soltar() {
         grabador?.release()
         grabador = null

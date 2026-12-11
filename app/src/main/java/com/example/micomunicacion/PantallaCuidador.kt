@@ -1,3 +1,4 @@
+// Modo cuidador: menú, perfiles, PIN, uso restringido y créditos.
 package com.example.micomunicacion
 
 import androidx.activity.compose.BackHandler
@@ -174,10 +175,13 @@ fun PantallaRestringido(
     }
 }
 
+// Autores de los pictogramas, las voces y la letra, como piden sus licencias
 @Composable
 fun PantallaCreditos(alVolver: () -> Unit, modifier: Modifier = Modifier) {
     PantallaFormulario(stringResource(R.string.creditos), alVolver, modifier) {
         Texto(stringResource(R.string.creditos_arasaac))
+        Texto(stringResource(R.string.creditos_voces))
+        Texto(stringResource(R.string.creditos_letra))
     }
 }
 
@@ -209,6 +213,7 @@ fun PantallaPerfil(
         filas != (perfil?.filas ?: 4) ||
         modo != (perfil?.modo ?: Modo.DISPOSITIVO)
 
+    // Vuelve atrás, pero antes pregunta si hay cambios sin guardar
     fun salir() {
         if (hayCambios) {
             saliendo = true
@@ -379,6 +384,7 @@ fun VistaPrevia(columnas: Int, filas: Int) {
     }
 }
 
+// Título de un grupo de opciones. El lector de pantalla lo anuncia como encabezado
 @Composable
 fun Subtitulo(texto: String) {
     Text(

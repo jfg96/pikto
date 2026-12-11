@@ -1,3 +1,4 @@
+// Colores de la app.
 package com.example.micomunicacion.ui.theme
 
 import androidx.compose.ui.graphics.Color

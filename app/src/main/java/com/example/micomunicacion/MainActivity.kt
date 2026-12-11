@@ -1,3 +1,4 @@
+// Actividad principal: lo primero que se ejecuta al abrir la app.
 package com.example.micomunicacion
 
 import android.media.AudioManager
@@ -6,6 +7,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 
+// Punto de entrada: Android abre la app aquí.
+// Crea los objetos que se usan en toda la app y le pasa el control a App()
 class MainActivity : ComponentActivity() {
 
     private lateinit var voz: Voz

@@ -1,3 +1,4 @@
+// Datos de los pictogramas: las cuatro categorías con sus imágenes y sus frases.
 package com.example.micomunicacion
 
 import androidx.compose.ui.graphics.Color
@@ -7,6 +8,7 @@ sealed class Pictograma {
     abstract val palabra: String // Lo que se lee en la tarjeta
 }
 
+// Pictograma que viene con la app. Los números son ids de res/drawable y res/raw
 class PictogramaIncluido(
     override val palabra: String,
     val imagen: Int,
@@ -21,6 +23,7 @@ data class PictogramaPropio(
     override val palabra: String
 ) : Pictograma()
 
+// Grupo de pictogramas. «color» es el fondo de sus tarjetas y «colorBorde», su borde
 class Categoria(
     val nombre: String,
     val imagen: Int,
@@ -29,6 +32,7 @@ class Categoria(
     val pictogramas: List<PictogramaIncluido>
 )
 
+// Los 16 pictogramas de cada categoría, en el orden en que salen en el tablero
 private val comida = listOf(
     PictogramaIncluido("Zumo", R.drawable.comida_zumo, R.raw.comida_zumo_hombre, R.raw.comida_zumo_mujer),
     PictogramaIncluido("Yogur", R.drawable.comida_yogurt, R.raw.comida_yogurt_hombre, R.raw.comida_yogurt_mujer),

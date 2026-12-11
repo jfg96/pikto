@@ -1,3 +1,4 @@
+// Tema de Material 3 en modo claro y oscuro.
 package com.example.micomunicacion.ui.theme
 
 import androidx.compose.material3.MaterialTheme
@@ -5,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
+// Colores del modo claro. Material 3 los usa en botones, textos y fondos
 private val ColoresClaros = lightColorScheme(
     primary = AzulMarino,
     onPrimary = Crema,
@@ -22,6 +24,7 @@ private val ColoresClaros = lightColorScheme(
     inverseOnSurface = Crema
 )
 
+// Colores del modo oscuro
 private val ColoresOscuros = darkColorScheme(
     primary = AzulClaro,
     onPrimary = AzulNoche,
@@ -39,6 +42,7 @@ private val ColoresOscuros = darkColorScheme(
     inverseOnSurface = AzulNoche
 )
 
+// Aplica los colores claros u oscuros a todo lo que va dentro
 @Composable
 fun MiComunicacionTheme(oscuro: Boolean = false, content: @Composable () -> Unit) {
     if (oscuro) {

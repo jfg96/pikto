@@ -1,9 +1,11 @@
+// Ajustes que se guardan en el móvil: el PIN, los perfiles y el perfil elegido.
 package com.example.micomunicacion
 
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+// Colores de la app: claros, oscuros o los mismos que el móvil
 enum class Modo {
     DISPOSITIVO, // El que tenga puesto el móvil o la tableta
     CLARO,
@@ -32,6 +34,7 @@ class Ajustes(context: Context) {
         return datos.getString("pin", null)
     }
 
+    // Se llama al crear el PIN y al cambiarlo
     fun guardarPin(pin: String) {
         datos.edit().putString("pin", pin).apply()
     }
@@ -64,6 +67,7 @@ class Ajustes(context: Context) {
         return perfiles
     }
 
+    // Convierte la lista en texto JSON y la guarda entera
     fun guardarPerfiles(perfiles: List<Perfil>) {
         val lista = JSONArray()
         for (perfil in perfiles) {
@@ -79,10 +83,12 @@ class Ajustes(context: Context) {
         datos.edit().putString("perfiles", lista.toString()).apply()
     }
 
+    // Perfil con el que se abre la app. Si no hay ninguno guardado, el 1
     fun leerIdPerfilElegido(): Int {
         return datos.getInt("perfilElegido", 1)
     }
 
+    // Recuerda el perfil elegido para la próxima vez que se abra la app
     fun guardarIdPerfilElegido(id: Int) {
         datos.edit().putInt("perfilElegido", id).apply()
     }
