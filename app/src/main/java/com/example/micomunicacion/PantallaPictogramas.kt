@@ -7,13 +7,24 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +32,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -30,17 +42,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.example.micomunicacion.ui.theme.AzulMarino
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -197,14 +216,33 @@ fun PantallaNuevoPictograma(
         }
     }
 
-    PantallaFormulario(stringResource(R.string.pictograma_nuevo), { salir() }, modifier) {
+    val categoriaElegida = categoria
+    val completo = categoriaElegida != null && palabra.isNotBlank() && imagenesElegidas > 0 && hayAudio
+
+    PantallaFormulario(
+        titulo = stringResource(R.string.pictograma_nuevo),
+        alVolver = { salir() },
+        modifier = modifier,
+        pie = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!completo) {
+                    Texto(stringResource(R.string.faltan_pasos))
+                }
+                BotonPrincipal(
+                    texto = stringResource(R.string.guardar),
+                    activado = completo,
+                    alTocar = {
+                        if (categoriaElegida != null) {
+                            alGuardar(palabra.trim(), categoriaElegida)
+                        }
+                    }
+                )
+            }
+        }
+    ) {
         Grupo {
             Subtitulo(stringResource(R.string.paso_categoria))
-            FilaOpciones {
-                for (posicion in categorias.indices) {
-                    Pastilla(categorias[posicion].nombre, categoria == posicion, { categoria = posicion })
-                }
-            }
+            SelectorCategoria(categoria, alElegir = { categoria = it })
         }
 
         Grupo {
@@ -247,6 +285,7 @@ fun PantallaNuevoPictograma(
             Subtitulo(stringResource(R.string.paso_frase))
             Texto(stringResource(R.string.explicacion_frase))
             if (grabando) {
+                AvisoGrabando()
                 BotonPrincipal(
                     texto = stringResource(R.string.parar),
                     icono = R.drawable.ic_parar,
@@ -283,25 +322,112 @@ fun PantallaNuevoPictograma(
                 TextoError(stringResource(error))
             }
         }
-
-        val categoriaElegida = categoria
-        val completo = categoriaElegida != null && palabra.isNotBlank() && imagenesElegidas > 0 && hayAudio
-        if (!completo) {
-            Texto(stringResource(R.string.faltan_pasos))
-        }
-        BotonPrincipal(
-            texto = stringResource(R.string.guardar),
-            activado = completo,
-            alTocar = {
-                if (categoriaElegida != null) {
-                    alGuardar(palabra.trim(), categoriaElegida)
-                }
-            }
-        )
     }
 
     if (saliendo) {
         AvisoSalir(alSalir = alVolver, alSeguir = { saliendo = false })
+    }
+}
+
+// Las cuatro categorías con su color y su dibujo, como en el inicio
+@Composable
+fun SelectorCategoria(elegida: Int?, alElegir: (Int) -> Unit) {
+    Column(
+        modifier = Modifier.selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        for (fila in categorias.indices.chunked(2)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Max), // Las dos de la fila, igual de altas
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                for (posicion in fila) {
+                    TarjetaElegirCategoria(
+                        categoria = categorias[posicion],
+                        elegida = posicion == elegida,
+                        alTocar = { alElegir(posicion) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TarjetaElegirCategoria(
+    categoria: Categoria,
+    elegida: Boolean,
+    alTocar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    // La elegida lleva un borde más grueso y un ✓
+    val borde = if (elegida) BorderStroke(4.dp, AzulMarino) else BorderStroke(2.dp, categoria.colorBorde)
+
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(categoria.color)
+            .border(borde, RoundedCornerShape(12.dp))
+            .selectable(selected = elegida, role = Role.RadioButton, onClick = alTocar)
+            .padding(horizontal = 4.dp, vertical = 12.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                painter = painterResource(categoria.imagen),
+                contentDescription = null,
+                modifier = Modifier.size(56.dp)
+            )
+            Text(
+                text = categoria.nombre,
+                color = AzulMarino,
+                fontSize = 16.sp,
+                letterSpacing = 0.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+        }
+        if (elegida) {
+            Icon(
+                painter = painterResource(R.drawable.ic_elegido),
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .background(AzulMarino, CircleShape)
+                    .padding(4.dp),
+                tint = Color.White
+            )
+        }
+    }
+}
+
+// Punto rojo y tiempo que se lleva grabando
+@Composable
+fun AvisoGrabando() {
+    var segundos by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000)
+            segundos++
+        }
+    }
+
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(16.dp)
+                .background(MaterialTheme.colorScheme.error, CircleShape)
+        )
+        Texto(stringResource(R.string.grabando, segundos))
     }
 }
 
