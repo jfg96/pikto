@@ -1,16 +1,19 @@
 package com.example.micomunicacion
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -219,7 +222,32 @@ fun PantallaPerfil(
 
     val titulo = if (perfil == null) R.string.perfil_nuevo else R.string.editar_perfil
 
-    PantallaFormulario(stringResource(titulo), { salir() }, modifier) {
+    val vozElegida = esMujer
+    PantallaFormulario(
+        titulo = stringResource(titulo),
+        alVolver = { salir() },
+        modifier = modifier,
+        pie = {
+            BotonPrincipal(
+                texto = stringResource(R.string.guardar),
+                activado = nombre.isNotBlank() && vozElegida != null,
+                alTocar = {
+                    if (vozElegida != null) {
+                        alGuardar(
+                            Perfil(
+                                id = perfil?.id ?: idNuevo,
+                                nombre = nombre.trim(),
+                                esMujer = vozElegida,
+                                columnas = columnas,
+                                filas = filas,
+                                modo = modo
+                            )
+                        )
+                    }
+                }
+            )
+        }
+    ) {
         Grupo {
             OutlinedTextField(
                 value = nombre,
@@ -230,62 +258,55 @@ fun PantallaPerfil(
             )
 
             Subtitulo(stringResource(R.string.voz))
-            FilaOpciones {
-                Pastilla(stringResource(R.string.mujer), esMujer == true, { esMujer = true })
-                Pastilla(stringResource(R.string.hombre), esMujer == false, { esMujer = false })
-            }
+            Selector(
+                opciones = listOf(stringResource(R.string.mujer), stringResource(R.string.hombre)),
+                elegida = when (esMujer) {
+                    true -> 0
+                    false -> 1
+                    null -> -1
+                },
+                alElegir = { esMujer = it == 0 }
+            )
         }
 
         Grupo {
             // Cuanto más grandes son los pictogramas, menos caben a lo ancho
+            val opcionesColumnas = listOf(4, 3, 2)
             Subtitulo(stringResource(R.string.tamano))
-            FilaOpciones {
-                Pastilla(stringResource(R.string.normal), columnas == 4, { columnas = 4 })
-                Pastilla(stringResource(R.string.grande), columnas == 3, { columnas = 3 })
-                Pastilla(stringResource(R.string.muy_grande), columnas == 2, { columnas = 2 })
-            }
+            Selector(
+                opciones = listOf(
+                    stringResource(R.string.normal),
+                    stringResource(R.string.grande),
+                    stringResource(R.string.muy_grande)
+                ),
+                elegida = opcionesColumnas.indexOf(columnas),
+                alElegir = { columnas = opcionesColumnas[it] }
+            )
 
+            val opcionesFilas = listOf(4, 3, 2)
             Subtitulo(stringResource(R.string.filas))
-            FilaOpciones {
-                for (numero in 4 downTo 2) {
-                    Pastilla(numero.toString(), filas == numero, { filas = numero })
-                }
-            }
-            if (columnas * filas < 16) {
-                Text(
-                    text = stringResource(R.string.aviso_desplazar),
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 16.sp
-                )
-            }
+            Selector(
+                opciones = opcionesFilas.map { it.toString() },
+                elegida = opcionesFilas.indexOf(filas),
+                alElegir = { filas = opcionesFilas[it] }
+            )
 
-            Subtitulo(stringResource(R.string.modo))
-            FilaOpciones {
-                Pastilla(stringResource(R.string.automatico), modo == Modo.DISPOSITIVO, { modo = Modo.DISPOSITIVO })
-                Pastilla(stringResource(R.string.claro), modo == Modo.CLARO, { modo = Modo.CLARO })
-                Pastilla(stringResource(R.string.oscuro), modo == Modo.OSCURO, { modo = Modo.OSCURO })
-            }
+            VistaPrevia(columnas, filas)
         }
 
-        val vozElegida = esMujer
-        BotonPrincipal(
-            texto = stringResource(R.string.guardar),
-            activado = nombre.isNotBlank() && vozElegida != null,
-            alTocar = {
-                if (vozElegida != null) {
-                    alGuardar(
-                        Perfil(
-                            id = perfil?.id ?: idNuevo,
-                            nombre = nombre.trim(),
-                            esMujer = vozElegida,
-                            columnas = columnas,
-                            filas = filas,
-                            modo = modo
-                        )
-                    )
-                }
-            }
-        )
+        Grupo {
+            val opcionesModo = listOf(Modo.DISPOSITIVO, Modo.CLARO, Modo.OSCURO)
+            Subtitulo(stringResource(R.string.modo))
+            Selector(
+                opciones = listOf(
+                    stringResource(R.string.automatico),
+                    stringResource(R.string.claro),
+                    stringResource(R.string.oscuro)
+                ),
+                elegida = opcionesModo.indexOf(modo),
+                alElegir = { modo = opcionesModo[it] }
+            )
+        }
 
         if (sePuedeBorrar) {
             BotonSecundario(
@@ -312,41 +333,50 @@ fun PantallaPerfil(
     }
 }
 
-// Opciones cortas una al lado de otra. Si no caben, pasan a la línea siguiente
+// Dibujo en pequeño de cómo quedará el tablero con las opciones elegidas
 @Composable
-fun FilaOpciones(opciones: @Composable () -> Unit) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        opciones()
-    }
-}
+fun VistaPrevia(columnas: Int, filas: Int) {
+    val ejemplo = categorias[0]
+    val aLaVista = columnas * filas
 
-@Composable
-fun Pastilla(texto: String, elegida: Boolean, alElegir: () -> Unit) {
-    FilterChip(
-        selected = elegida,
-        onClick = alElegir,
-        label = {
-            Text(
-                text = texto,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 10.dp),
-                fontSize = 18.sp
-            )
-        },
-        leadingIcon = {
-            if (elegida) {
-                Icon(painter = painterResource(R.drawable.ic_elegido), contentDescription = null)
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            modifier = Modifier
+                .size(width = 120.dp, height = 200.dp)
+                .background(MaterialTheme.colorScheme.background, RoundedCornerShape(12.dp))
+                .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+                .padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            for (fila in ejemplo.pictogramas.take(aLaVista).chunked(columnas)) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    for (pictograma in fila) {
+                        Image(
+                            painter = painterResource(pictograma.imagen),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(ejemplo.color, RoundedCornerShape(4.dp))
+                                .border(1.dp, ejemplo.colorBorde, RoundedCornerShape(4.dp))
+                                .padding(3.dp)
+                        )
+                    }
+                }
             }
-        },
-        colors = FilterChipDefaults.filterChipColors(
-            labelColor = MaterialTheme.colorScheme.onBackground,
-            selectedContainerColor = MaterialTheme.colorScheme.primary,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
-        )
-    )
+        }
+        if (aLaVista < 16) {
+            Texto(stringResource(R.string.caben_algunos, aLaVista), Modifier.weight(1f))
+        } else {
+            Texto(stringResource(R.string.caben_todos), Modifier.weight(1f))
+        }
+    }
 }
 
 @Composable

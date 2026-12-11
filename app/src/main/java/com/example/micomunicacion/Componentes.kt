@@ -4,9 +4,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +16,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -23,6 +27,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -76,13 +85,15 @@ fun BarraSuperior(titulo: String, alVolver: () -> Unit) {
     }
 }
 
-// Base de las pantallas del cuidador: barra arriba y contenido que se puede desplazar.
+// Base de las pantallas del cuidador: barra arriba, contenido que se puede desplazar
+// y, si hace falta, un pie que siempre está a la vista (el botón «Guardar»).
 // En tableta el contenido no pasa de 600.dp para que no quede estirado.
 @Composable
 fun PantallaFormulario(
     titulo: String,
     alVolver: () -> Unit,
     modifier: Modifier = Modifier,
+    pie: @Composable () -> Unit = {},
     contenido: @Composable ColumnScope.() -> Unit
 ) {
     BoxWithConstraints(
@@ -94,12 +105,16 @@ fun PantallaFormulario(
         // la barra se desplaza con el contenido para dejarle sitio
         val pocaAltura = maxHeight < 240.dp
 
+        // El pie solo se queda fijo si hay altura de sobra
+        val pieFijo = maxHeight >= 480.dp
+
         Column(modifier = Modifier.fillMaxSize()) {
             if (!pocaAltura) {
                 BarraSuperior(titulo, alVolver)
             }
             Column(
                 modifier = Modifier
+                    .weight(1f)
                     .align(Alignment.CenterHorizontally)
                     .widthIn(max = 600.dp)
                     .fillMaxWidth()
@@ -111,6 +126,19 @@ fun PantallaFormulario(
                     BarraSuperior(titulo, alVolver)
                 }
                 contenido()
+                if (!pieFijo) {
+                    pie()
+                }
+            }
+            if (pieFijo) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .widthIn(max = 600.dp)
+                        .padding(start = 8.dp, top = 8.dp, end = 8.dp)
+                ) {
+                    pie()
+                }
             }
         }
     }
@@ -236,6 +264,57 @@ fun ContenidoBoton(texto: String, icono: Int?) {
         )
     }
     Text(text = texto, fontSize = 18.sp)
+}
+
+// Para elegir una sola opción entre dos o tres. «elegida» es su posición, o -1 si no hay ninguna
+@Composable
+fun Selector(opciones: List<String>, elegida: Int, alElegir: (Int) -> Unit) {
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        // Con la letra grande los textos no caben en una barra: se ponen uno debajo de otro
+        val anchoOpcion = maxWidth / opciones.size
+        val caben = anchoOpcion / LocalDensity.current.fontScale >= 94.dp
+
+        if (caben) {
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                for (posicion in opciones.indices) {
+                    SegmentedButton(
+                        selected = posicion == elegida,
+                        onClick = { alElegir(posicion) },
+                        modifier = Modifier.heightIn(min = 56.dp),
+                        shape = SegmentedButtonDefaults.itemShape(posicion, opciones.size),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = MaterialTheme.colorScheme.primary,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        contentPadding = PaddingValues(4.dp),
+                        icon = {}
+                    ) {
+                        Text(text = opciones[posicion], fontSize = 16.sp, letterSpacing = 0.sp)
+                    }
+                }
+            }
+        } else {
+            Column(modifier = Modifier.selectableGroup()) {
+                for (posicion in opciones.indices) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .selectable(
+                                selected = posicion == elegida,
+                                role = Role.RadioButton,
+                                onClick = { alElegir(posicion) }
+                            ),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = posicion == elegida, onClick = null)
+                        Texto(opciones[posicion])
+                    }
+                }
+            }
+        }
+    }
 }
 
 // Pregunta antes de hacer algo que no se puede deshacer

@@ -49,7 +49,8 @@
     <string name="grande">Grande</string>
     <string name="muy_grande">Muy grande</string>
     <string name="filas">Filas que se ven a la vez</string>
-    <string name="aviso_desplazar">Con estas opciones no caben los 16 pictogramas a la vez: habrá que deslizar el dedo para ver el resto.</string>
+    <string name="caben_todos">Se ven los 16 pictogramas a la vez.</string>
+    <string name="caben_algunos">Se ven %1$d pictogramas a la vez. Para ver el resto hay que deslizar el dedo.</string>
     <string name="modo">Modo claro u oscuro</string>
     <string name="automatico">Automático</string>
     <string name="claro">Claro</string>
@@ -79,13 +80,14 @@
     <string name="paso_frase">4. Frase</string>
     <string name="explicacion_frase">Graba la frase completa. Por ejemplo: «Me gustaría beber agua».</string>
     <string name="grabar">Grabar</string>
+    <string name="grabando">Grabando… %1$d s</string>
     <string name="parar">Parar de grabar</string>
     <string name="repetir_grabacion">Volver a grabar</string>
     <string name="escuchar">Escuchar</string>
     <string name="error_microfono">No se puede usar el micrófono. Comprueba que no lo esté usando otra app.</string>
     <string name="error_corto">No se ha grabado nada. Espera un momento antes de parar.</string>
     <string name="sin_permiso">Hace falta permiso para usar el micrófono. Puedes darlo en los ajustes de Android, en el apartado de esta app.</string>
-    <string name="faltan_pasos">Completa los cuatro pasos para poder guardar.</string>
+    <string name="faltan_pasos">Completa los 4 pasos para guardar.</string>
 
     <!-- Uso restringido -->
     <string name="uso_restringido">Uso restringido</string>
