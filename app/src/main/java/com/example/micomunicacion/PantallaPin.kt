@@ -1,3 +1,4 @@
+// Pantallas para escribir, crear y cambiar el PIN del cuidador.
 package com.example.micomunicacion
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ fun PantallaPedirPin(
     var pin by remember { mutableStateOf("") }
     var haFallado by remember { mutableStateOf(false) }
 
+    // Si el PIN es correcto entra; si no, lo borra y avisa del fallo
     fun comprobar() {
         if (pin == pinCorrecto) {
             alAcertar()
@@ -145,6 +147,7 @@ fun CampoPin(
     )
 }
 
+// Mensaje de error en rojo
 @Composable
 fun TextoError(texto: String) {
     Text(

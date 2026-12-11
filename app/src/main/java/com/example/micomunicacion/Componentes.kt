@@ -1,3 +1,4 @@
+// Piezas de interfaz que se repiten en varias pantallas.
 package com.example.micomunicacion
 
 import androidx.compose.foundation.BorderStroke
@@ -204,6 +205,7 @@ fun FilaMenu(icono: Int, titulo: String, alTocar: () -> Unit, ayuda: String? = n
     }
 }
 
+// Título con una línea de ayuda debajo, más pequeña. Si «ayuda» es null, solo el título
 @Composable
 fun TituloYAyuda(titulo: String, ayuda: String?, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
@@ -254,6 +256,7 @@ fun BotonSecundario(
     }
 }
 
+// Lo de dentro de un botón: un icono opcional y el texto
 @Composable
 fun ContenidoBoton(texto: String, icono: Int?) {
     if (icono != null) {

@@ -1,3 +1,4 @@
+// Pantalla de inicio con las cuatro categorías.
 package com.example.micomunicacion
 
 import androidx.compose.foundation.BorderStroke
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.micomunicacion.ui.theme.AzulMarino
 import com.example.micomunicacion.ui.theme.MiComunicacionTheme
 
+// Primera pantalla: la cabecera y una tarjeta por categoría
 @Composable
 fun PantallaInicio(
     alAbrirCategoria: (Int) -> Unit,
@@ -127,6 +129,7 @@ fun Cabecera(alAbrirCuidador: () -> Unit) {
     }
 }
 
+// Tarjeta grande del inicio que abre el tablero de una categoría. Vibra al tocarla
 @Composable
 fun TarjetaCategoria(
     categoria: Categoria,

@@ -1,3 +1,4 @@
+// Guardado de los pictogramas que crea el cuidador.
 package com.example.micomunicacion
 
 import android.content.Context
@@ -9,6 +10,7 @@ import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 
+// Lado más largo, en píxeles, de las fotos que se guardan
 private const val LADO_IMAGEN = 480
 
 // Guarda los pictogramas que añade el cuidador.
@@ -21,14 +23,17 @@ class PictogramasPropios(private val context: Context) {
     val imagenNueva = File(context.cacheDir, "imagen_nueva.png")
     val audioNuevo = File(context.cacheDir, "audio_nuevo.m4a")
 
+    // Archivo donde está la imagen de un pictograma propio
     fun imagen(pictograma: PictogramaPropio): File {
         return File(context.filesDir, "imagen_${pictograma.id}.png")
     }
 
+    // Archivo donde está la grabación de un pictograma propio
     fun audio(pictograma: PictogramaPropio): File {
         return File(context.filesDir, "audio_${pictograma.id}.m4a")
     }
 
+    // Lee la lista guardada. Si no hay ninguno, devuelve una lista vacía
     fun leer(): List<PictogramaPropio> {
         val pictogramas = mutableListOf<PictogramaPropio>()
         val lista = JSONArray(datos.getString("lista", "[]"))
@@ -45,6 +50,7 @@ class PictogramasPropios(private val context: Context) {
         return pictogramas
     }
 
+    // Guarda el pictograma nuevo con la imagen y el audio que se han preparado
     fun anadir(palabra: String, categoria: Int) {
         // La hora en milisegundos sirve como número que no se repite
         val pictograma = PictogramaPropio(System.currentTimeMillis(), categoria, palabra)
@@ -53,12 +59,14 @@ class PictogramasPropios(private val context: Context) {
         guardar(leer() + pictograma)
     }
 
+    // Lo quita de la lista y borra su imagen y su audio
     fun borrar(pictograma: PictogramaPropio) {
         guardar(leer().filter { it.id != pictograma.id })
         imagen(pictograma).delete()
         audio(pictograma).delete()
     }
 
+    // Convierte la lista en texto JSON y la guarda entera
     private fun guardar(pictogramas: List<PictogramaPropio>) {
         val lista = JSONArray()
         for (pictograma in pictogramas) {

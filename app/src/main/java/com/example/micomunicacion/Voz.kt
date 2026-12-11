@@ -1,3 +1,4 @@
+// Reproducción de las frases de los pictogramas.
 package com.example.micomunicacion
 
 import android.content.Context
@@ -21,6 +22,7 @@ class Voz(private val context: Context) {
         reproducir(MediaPlayer.create(context, Uri.fromFile(archivo)), alTerminar)
     }
 
+    // Para la frase que suene y empieza la nueva
     private fun reproducir(nuevo: MediaPlayer?, alTerminar: () -> Unit) {
         callar()
         if (nuevo == null) {
@@ -32,6 +34,7 @@ class Voz(private val context: Context) {
         }
     }
 
+    // Para la frase que suene y libera el reproductor
     fun callar() {
         reproductor?.release()
         reproductor = null

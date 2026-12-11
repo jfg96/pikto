@@ -1,3 +1,4 @@
+// Tablero de pictogramas de una categoría.
 package com.example.micomunicacion
 
 import androidx.compose.foundation.BorderStroke
@@ -37,8 +38,11 @@ import com.example.micomunicacion.ui.theme.AzulMarino
 import com.example.micomunicacion.ui.theme.MiComunicacionTheme
 import java.io.File
 
+// Espacio entre las tarjetas del tablero
 private val SEPARACION = 8.dp
 
+// Tablero de una categoría: sus pictogramas en una cuadrícula.
+// Si no caben todos, se desliza hacia abajo para ver el resto
 @Composable
 fun PantallaTablero(
     categoria: Categoria,
@@ -112,6 +116,7 @@ fun PantallaTablero(
     }
 }
 
+// Tarjeta de un pictograma. Al tocarla suena su frase y se resalta mientras suena
 @Composable
 fun TarjetaPictograma(
     pictograma: Pictograma,

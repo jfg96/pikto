@@ -1,3 +1,4 @@
+// Lista de pictogramas propios y formulario para crear uno nuevo.
 package com.example.micomunicacion
 
 import android.Manifest
@@ -115,6 +116,7 @@ fun PantallaPictogramas(
     }
 }
 
+// Una fila de la lista de pictogramas propios, con el botón para borrarlo
 @Composable
 fun FilaPictograma(propio: PictogramaPropio, imagen: File, alBorrar: () -> Unit) {
     Row(
@@ -167,6 +169,7 @@ fun PantallaNuevoPictograma(
     var saliendo by rememberSaveable { mutableStateOf(false) }
     val hayCambios = categoria != null || palabra != "" || imagenesElegidas > 0 || hayAudio || grabando
 
+    // Vuelve atrás, pero antes pregunta si hay algo sin guardar
     fun salir() {
         if (hayCambios) {
             saliendo = true
@@ -201,6 +204,7 @@ fun PantallaNuevoPictograma(
         }
     }
 
+    // Calla la frase que suene y empieza a grabar encima del audio anterior
     fun empezarAGrabar() {
         voz.callar()
         hayAudio = false
@@ -356,6 +360,7 @@ fun SelectorCategoria(elegida: Int?, alElegir: (Int) -> Unit) {
     }
 }
 
+// Tarjeta para elegir la categoría de un pictograma nuevo
 @Composable
 fun TarjetaElegirCategoria(
     categoria: Categoria,
@@ -441,6 +446,7 @@ fun ImagenDeArchivo(archivo: File, modifier: Modifier = Modifier, version: Int =
     }
 }
 
+// Texto normal de los formularios, con el tamaño y el color de la app
 @Composable
 fun Texto(texto: String, modifier: Modifier = Modifier) {
     Text(
