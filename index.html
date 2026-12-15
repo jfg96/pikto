@@ -169,10 +169,9 @@
   .listas li:nth-child(4n+4) { --c: var(--actividades); }
 
   /* ---------- Instalar ---------- */
-  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-  .pasos li { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: start; }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
+  .pasos li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; gap: 0 16px; align-items: start; }
   .num {
-    grid-row: span 2;
     width: 64px; height: 64px; border-radius: 18px;
     display: grid; place-items: center;
     font: 32px/1 var(--titulo);
@@ -180,9 +179,16 @@
   }
   .pasos li:nth-child(1) .num { background: var(--comida); border-color: var(--comida-b); }
   .pasos li:nth-child(2) .num { background: var(--emociones); border-color: var(--emociones-b); }
-  .pasos li:nth-child(3) .num { background: var(--actividades); border-color: var(--actividades-b); }
-  .pasos strong { font: 22px/1.2 var(--titulo); display: block; margin: 4px 0 6px; }
-  .pasos p { margin: 0; color: var(--suave); }
+  .pasos li:nth-child(3) .num { background: var(--dolores); border-color: var(--dolores-b); }
+  .pasos li:nth-child(4) .num { background: var(--actividades); border-color: var(--actividades-b); }
+  /* Captura real de Android de cada paso, debajo del texto */
+  .pasos img {
+    grid-column: 1 / -1; margin-top: 20px;
+    width: 100%; height: auto; display: block;
+    border-radius: 18px; border: 1px solid var(--linea); box-shadow: var(--sombra);
+  }
+  .pasos strong { font: 22px/1.2 var(--titulo); display: block; align-self: center; }
+  .pasos p { grid-column: 1 / -1; margin: 14px 0 0; color: var(--suave); }
   .nota {
     margin-top: 56px; padding: 22px 26px;
     background: #fff; border-radius: 16px; box-shadow: var(--sombra);
@@ -204,12 +210,16 @@
     .marca { margin-bottom: 28px; }
     .asi { margin: 0; border-radius: 28px; padding: 64px 0; }
     .asi-rejilla { grid-template-columns: 1fr; gap: 48px; }
-    .pasos { grid-template-columns: 1fr; gap: 28px; }
+    .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
     section { padding: 72px 0; }
     .descarga { width: 100%; justify-content: center; padding: 18px 20px; font-size: 19px; white-space: nowrap; }
     .frase { font-size: 24px; }
     /* En el móvil ya se está donde hay que descargarla */
     .qr, .final .qr { display: none; }
+  }
+  @media (max-width: 600px) {
+    .pasos { grid-template-columns: 1fr; gap: 44px; }
+    .pasos img { max-width: 360px; }
   }
   @media (max-width: 420px) {
     .bocadillo { flex-direction: column; align-items: flex-start; }
@@ -307,9 +317,14 @@
       <h2>Instalarla lleva un minuto</h2>
       <p class="intro">Desde el móvil Android donde la vayas a usar.</p>
       <ol class="pasos">
-        <li><span class="num" aria-hidden="true">1</span><strong>Descárgala</strong><p>Pulsa «Descargar para Android».</p></li>
-        <li><span class="num" aria-hidden="true">2</span><strong>Ábrela</strong><p>Toca el archivo. La primera vez, Android pide permiso para instalar apps desde el navegador: actívalo.</p></li>
-        <li><span class="num" aria-hidden="true">3</span><strong>Instálala</strong><p>Si Play Protect avisa de que es una app desconocida, pulsa «Instalar de todas formas».</p></li>
+        <li><span class="num" aria-hidden="true">1</span><strong>Descárgala</strong><p>Pulsa «Descargar para Android». Si Chrome pregunta, pulsa «Descargar».</p>
+          <img src="img/pasos/1-descargar.webp" width="480" height="462" loading="lazy" alt="Aviso de Chrome «¿Descargar de este sitio?» con el botón Descargar"></li>
+        <li><span class="num" aria-hidden="true">2</span><strong>Ábrela</strong><p>Toca el archivo descargado. La primera vez sale «Se necesita permiso»: pulsa «Ajustes».</p>
+          <img src="img/pasos/2-permiso.webp" width="480" height="462" loading="lazy" alt="Aviso de Android «Se necesita permiso» con el botón Ajustes"></li>
+        <li><span class="num" aria-hidden="true">3</span><strong>Dale permiso</strong><p>Activa «Autorizar de esta fuente». Solo hace falta la primera vez.</p>
+          <img src="img/pasos/3-autorizar.webp" width="480" height="462" loading="lazy" alt="Ajuste de Chrome «Autorizar de esta fuente» activado"></li>
+        <li><span class="num" aria-hidden="true">4</span><strong>Instálala</strong><p>Pulsa «Instalar». Si Play Protect avisa, pulsa «Instalar de todas formas».</p>
+          <img src="img/pasos/4-instalar.webp" width="480" height="462" loading="lazy" alt="Aviso de Android «¿Instalar esta aplicación?» con Pikto y el botón Instalar"></li>
       </ol>
       <div class="nota">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
