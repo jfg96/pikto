@@ -111,7 +111,7 @@ app/src/main/
 
 - **Pictogramas:** Sergio Palao. Origen: [ARASAAC](https://arasaac.org).
   Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).
-- **Voces:** generadas con [ElevenLabs](https://elevenlabs.io): Sara Martin y Antonio.
+- **Voces:** generadas con [ElevenLabs](https://elevenlabs.io): Sara Martin y Tony.
 - **Letra del nombre:** Titan One, de Rodrigo Fuenzalida, con licencia
   SIL Open Font License 1.1 (ver [`licencias/OFL-TitanOne.txt`](licencias/OFL-TitanOne.txt)).
 
