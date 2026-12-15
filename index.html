@@ -380,7 +380,7 @@
     }, 120);
     sonando = tarjeta;
     tarjeta.classList.add("suena");
-    audio = new Audio("audio/" + tarjeta.dataset.a + "_" + voz + ".mp3");
+    audio = new Audio("audio/" + tarjeta.dataset.a + "_" + voz + ".mp3?v=2");
     audio.addEventListener("ended", callar);
     audio.addEventListener("error", callar);
     audio.play().catch(callar);
