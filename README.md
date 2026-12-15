@@ -1,6 +1,6 @@
 # Pikto
 
-**Exprésate, elige, comunica.**
+**Exprésate, elige, comunica.** · [Descargar para Android](https://jfg96.github.io/pikto/)
 
 Pikto es una app Android de comunicación aumentativa y alternativa (CAA). La persona
 usuaria toca un pictograma y el móvil dice la frase en voz alta: «Tengo frío»,
@@ -41,14 +41,14 @@ añadir pictogramas propios con una foto y su propia voz.
 
 ## Instalar y compilar
 
-Para probarla sin compilar, instala el APK en el móvil activando antes
-«Instalar apps de origen desconocido».
+Para probarla sin compilar, descárgala desde **[jfg96.github.io/pikto](https://jfg96.github.io/pikto/)**,
+que también explica cómo instalarla. La página está en la rama `gh-pages`.
 
 Para compilarla:
 
 ```bash
-git clone https://github.com/jfg96/mi-comunicacion.git
-cd mi-comunicacion
+git clone https://github.com/jfg96/pikto.git
+cd pikto
 ./gradlew assembleDebug
 ```
 
