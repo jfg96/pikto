@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pikto · Exprésate, elige, comunica</title>
+<meta name="description" content="Pikto es una app Android gratuita de comunicación con pictogramas: tocas una tarjeta y el móvil dice la frase en voz alta.">
+<meta name="theme-color" content="#FDF7F2">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Titan One"; src: url("img/titan_one.ttf") format("truetype"); font-display: swap; }
+
+  :root {
+    --fondo: #FDF7F2;
+    --tinta: #14213D;
+    --suave: #45506A;
+    --linea: #E8E0D7;
+    --comida: #FFDFA9;      --comida-b: #B86200;
+    --emociones: #FADDFB;   --emociones-b: #B84FBD;
+    --dolores: #A8D8FD;     --dolores-b: #1565C0;
+    --actividades: #B4E2B4; --actividades-b: #2E7D32;
+    --titulo: "Titan One", "Arial Rounded MT Bold", sans-serif;
+    --sombra: 0 10px 24px -8px rgba(20, 33, 61, .22), 0 2px 4px rgba(20, 33, 61, .08);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  ::selection { background: var(--dolores); color: var(--tinta); }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  :focus-visible { outline: 3px solid var(--dolores-b); outline-offset: 3px; border-radius: 6px; }
+  img { max-width: 100%; }
+  .ancho { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Portada ---------- */
+  .portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 88px;
+  }
+  .marca { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; text-decoration: none; }
+  .marca img { width: 56px; height: 56px; }
+  .marca span { font: 34px/1 var(--titulo); }
+  h1 {
+    font: clamp(48px, 7vw, 84px)/0.98 var(--titulo);
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+  }
+  h1 span { display: block; }
+  h1 .c1 { color: var(--comida-b); }
+  h1 .c2 { color: var(--emociones-b); }
+  h1 .c3 { color: var(--dolores-b); }
+  .entradilla { font-size: 21px; line-height: 1.5; color: var(--suave); max-width: 30em; margin: 0 0 36px; text-wrap: pretty; }
+
+  .descarga {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--tinta); color: var(--fondo);
+    text-decoration: none; font-weight: 700; font-size: 21px;
+    padding: 20px 34px; border-radius: 16px;
+    box-shadow: var(--sombra);
+    transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s cubic-bezier(.16, 1, .3, 1);
+  }
+  .descarga:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -10px rgba(20, 33, 61, .35), 0 2px 4px rgba(20, 33, 61, .1); }
+  .descarga:active { transform: translateY(0); }
+  .descarga:focus-visible { border-radius: 16px; outline-offset: 4px; }
+  .descarga svg { width: 26px; height: 26px; flex: none; }
+  .datos { margin: 16px 0 0; font-size: 15px; color: var(--suave); }
+  .datos b { font-weight: 600; color: var(--tinta); }
+
+  /* QR para descargarla desde el móvil cuando la página se ve en un ordenador o un proyector */
+  .qr {
+    display: inline-flex; align-items: center; gap: 18px;
+    margin-top: 32px; padding: 14px 22px 14px 14px;
+    background: #fff; border-radius: 16px; box-shadow: var(--sombra);
+  }
+  .qr img { width: 112px; height: 112px; display: block; image-rendering: pixelated; }
+  .qr p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--suave); max-width: 15em; }
+  .qr strong { display: block; font: 20px/1.15 var(--titulo); color: var(--tinta); margin-bottom: 4px; }
+  .final .qr { display: flex; width: fit-content; margin: 28px auto 0; text-align: left; }
+
+  /* ---------- Tablero de prueba ---------- */
+  .prueba { position: relative; }
+  .bocadillo {
+    position: relative;
+    background: #fff;
+    border: 3px solid var(--tinta);
+    border-radius: 22px;
+    padding: 18px 24px;
+    margin-bottom: 26px;
+    min-height: 84px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    box-shadow: var(--sombra);
+  }
+  .bocadillo::after {
+    content: ""; position: absolute; left: 44px; bottom: -15px;
+    width: 26px; height: 26px; background: #fff;
+    border-right: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta);
+    transform: rotate(45deg); border-bottom-right-radius: 6px;
+  }
+  .frase {
+    /* Titan One dibuja la «í» casi igual que la «i»: las frases van en la letra normal */
+    font: 800 27px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    margin: 0;
+    transition: opacity .25s ease-out, transform .35s cubic-bezier(.16, 1, .3, 1);
+  }
+  .frase.pista { font: 600 19px/1.3 system-ui, sans-serif; color: var(--suave); }
+  .frase.cambia { opacity: 0; transform: translateY(6px); }
+
+  .voces { display: inline-flex; flex: none; background: var(--fondo); border: 2px solid var(--linea); border-radius: 999px; padding: 3px; }
+  .voces button {
+    font: 600 15px/1 system-ui, sans-serif; color: var(--suave);
+    background: none; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer;
+    min-height: 38px;
+  }
+  .voces button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+
+  .tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tarjeta {
+    appearance: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 12px 8px 10px;
+    border: 2px solid; border-radius: 14px;
+    font: 700 16px/1.15 system-ui, sans-serif; color: var(--tinta);
+    aspect-ratio: 1 / 1.08;
+    transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s cubic-bezier(.16, 1, .3, 1), background-color .15s;
+  }
+  .tarjeta img { width: 78%; flex: 1; min-height: 0; object-fit: contain; pointer-events: none; }
+  .tarjeta:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+  .tarjeta:active { transform: scale(.97); }
+  .tarjeta.comida { background: var(--comida); border-color: var(--comida-b); }
+  .tarjeta.emociones { background: var(--emociones); border-color: var(--emociones-b); }
+  .tarjeta.dolores { background: var(--dolores); border-color: var(--dolores-b); }
+  .tarjeta.actividades { background: var(--actividades); border-color: var(--actividades-b); }
+  /* Igual que en la app: mientras suena, fondo blanco y borde oscuro más grueso */
+  .tarjeta.suena { background: #fff; border: 4px solid var(--tinta); padding: 10px 6px 8px; transform: translateY(-3px); box-shadow: var(--sombra); }
+
+  /* ---------- Así es ---------- */
+  section { padding: 96px 0; }
+  h2 { font: clamp(36px, 4.6vw, 54px)/1.02 var(--titulo); letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance; }
+  .intro { font-size: 20px; color: var(--suave); max-width: 34em; margin: 0 0 48px; text-wrap: pretty; }
+
+  .asi {
+    background: var(--tinta); color: var(--fondo);
+    border-radius: 36px; margin: 0 16px;
+    padding: 88px 0;
+  }
+  .asi .intro { color: #C5D5F5; }
+  .asi-rejilla { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .asi img.capturas { display: block; width: 100%; height: auto; }
+  .listas { display: grid; gap: 36px; }
+  .listas h3 { font: 24px/1.1 var(--titulo); margin: 0 0 14px; }
+  .listas ul { list-style: none; margin: 0; padding: 0; }
+  .listas li { position: relative; padding-left: 30px; margin-bottom: 10px; color: #DDE3F0; }
+  .listas li::before {
+    content: ""; position: absolute; left: 0; top: .42em;
+    width: 14px; height: 14px; border-radius: 4px; background: var(--c, var(--comida));
+  }
+  .listas li:nth-child(4n+2) { --c: var(--emociones); }
+  .listas li:nth-child(4n+3) { --c: var(--dolores); }
+  .listas li:nth-child(4n+4) { --c: var(--actividades); }
+
+  /* ---------- Instalar ---------- */
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .pasos li { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: start; }
+  .num {
+    grid-row: span 2;
+    width: 64px; height: 64px; border-radius: 18px;
+    display: grid; place-items: center;
+    font: 32px/1 var(--titulo);
+    border: 3px solid;
+  }
+  .pasos li:nth-child(1) .num { background: var(--comida); border-color: var(--comida-b); }
+  .pasos li:nth-child(2) .num { background: var(--emociones); border-color: var(--emociones-b); }
+  .pasos li:nth-child(3) .num { background: var(--actividades); border-color: var(--actividades-b); }
+  .pasos strong { font: 22px/1.2 var(--titulo); display: block; margin: 4px 0 6px; }
+  .pasos p { margin: 0; color: var(--suave); }
+  .nota {
+    margin-top: 56px; padding: 22px 26px;
+    background: #fff; border-radius: 16px; box-shadow: var(--sombra);
+    display: flex; gap: 16px; align-items: flex-start; max-width: 52em;
+  }
+  .nota svg { width: 26px; height: 26px; flex: none; margin-top: 2px; color: var(--dolores-b); }
+  .nota p { margin: 0; font-size: 17px; }
+
+  .final { text-align: center; padding-top: 40px; padding-bottom: 104px; }
+  .final h2 { margin-bottom: 32px; }
+
+  footer { border-top: 1px solid var(--linea); padding: 40px 0 56px; font-size: 15px; color: var(--suave); }
+  footer .ancho { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+  footer img { width: 40px; height: 40px; }
+  footer p { margin: 0 0 8px; max-width: 70ch; }
+
+  @media (max-width: 880px) {
+    .portada { grid-template-columns: 1fr; gap: 48px; padding-bottom: 64px; }
+    .marca { margin-bottom: 28px; }
+    .asi { margin: 0; border-radius: 28px; padding: 64px 0; }
+    .asi-rejilla { grid-template-columns: 1fr; gap: 48px; }
+    .pasos { grid-template-columns: 1fr; gap: 28px; }
+    section { padding: 72px 0; }
+    .descarga { width: 100%; justify-content: center; padding: 18px 20px; font-size: 19px; white-space: nowrap; }
+    .frase { font-size: 24px; }
+    /* En el móvil ya se está donde hay que descargarla */
+    .qr, .final .qr { display: none; }
+  }
+  @media (max-width: 420px) {
+    .bocadillo { flex-direction: column; align-items: flex-start; }
+    .tarjeta { font-size: 14px; }
+  }
+  @media (max-width: 360px) {
+    .ancho { padding: 0 16px; }
+    .descarga { font-size: 17px; gap: 10px; padding: 16px 12px; }
+    .descarga svg { width: 22px; height: 22px; }
+    .bocadillo { padding: 16px 18px; }
+    .tablero { gap: 8px; }
+    .tarjeta { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ancho portada">
+  <div>
+    <a class="marca" href="#" aria-label="Pikto, inicio">
+      <img src="img/logo.svg" alt="" width="56" height="56">
+      <span>Pikto</span>
+    </a>
+    <h1><span class="c1">Exprésate,</span> <span class="c2">elige,</span> <span class="c3">comunica.</span></h1>
+    <p class="entradilla">Una app de pictogramas para quien necesita ayuda para hablar. Tocas una tarjeta y el móvil dice la frase en voz alta.</p>
+    <a class="descarga" href="Pikto.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      Descargar para Android
+    </a>
+    <p class="datos"><b>Gratis</b> · 36 MB · Android 9 o superior · Funciona sin internet</p>
+    <div class="qr">
+      <img src="img/qr.svg" alt="Código QR de la dirección de esta página" width="112" height="112">
+      <p><strong>Desde el móvil</strong>Escanea el código con la cámara y descárgala allí.</p>
+    </div>
+  </div>
+
+  <div class="prueba" aria-label="Prueba de Pikto">
+    <div class="bocadillo">
+      <p class="frase pista" id="frase" aria-live="polite">Toca una tarjeta para oír su frase.</p>
+      <div class="voces" role="group" aria-label="Voz">
+        <button type="button" data-voz="mujer" aria-pressed="true">Sara</button>
+        <button type="button" data-voz="hombre" aria-pressed="false">Antonio</button>
+      </div>
+    </div>
+    <div class="tablero">
+      <button type="button" class="tarjeta comida" data-a="comida_zumo" data-f="Me gustaría tomar zumo."><img src="img/p/comida_zumo.webp" alt="">Zumo</button>
+      <button type="button" class="tarjeta comida" data-a="comida_helado" data-f="Me gustaría comer helado."><img src="img/p/comida_helado.webp" alt="">Helado</button>
+      <button type="button" class="tarjeta emociones" data-a="emociones_feliz" data-f="Estoy feliz."><img src="img/p/emociones_feliz.webp" alt="">Feliz</button>
+      <button type="button" class="tarjeta emociones" data-a="emociones_frio" data-f="Tengo frío."><img src="img/p/emociones_frio.webp" alt="">Frío</button>
+      <button type="button" class="tarjeta dolores" data-a="dolores_cabeza" data-f="Me duele la cabeza."><img src="img/p/dolores_cabeza.webp" alt="">Dolor de cabeza</button>
+      <button type="button" class="tarjeta dolores" data-a="dolores_barriga" data-f="Me duele la barriga."><img src="img/p/dolores_barriga.webp" alt="">Dolor de barriga</button>
+      <button type="button" class="tarjeta actividades" data-a="actividades_parque" data-f="Me gustaría ir al parque."><img src="img/p/actividades_parque.webp" alt="">Ir al parque</button>
+      <button type="button" class="tarjeta actividades" data-a="actividades_bano" data-f="Necesito ir al baño."><img src="img/p/actividades_bano.webp" alt="">Ir al baño</button>
+      <button type="button" class="tarjeta actividades" data-a="actividades_dormir" data-f="Me gustaría dormir."><img src="img/p/actividades_dormir.webp" alt="">Dormir</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="asi">
+    <div class="ancho asi-rejilla">
+      <img class="capturas" src="img/capturas.png" width="768" height="824" loading="lazy"
+           alt="Pantalla de inicio de Pikto con sus cuatro categorías y el tablero de Emociones con 16 pictogramas">
+      <div>
+        <h2>64 pictogramas, cuatro colores</h2>
+        <p class="intro">Comida, Emociones, Dolores del cuerpo y Actividades de la vida diaria. Cada tarjeta tiene su frase grabada en voz de mujer y de hombre.</p>
+        <div class="listas">
+          <div>
+            <h3>Para quien la usa</h3>
+            <ul>
+              <li>La tarjeta se resalta mientras suena y el móvil vibra al tocarla.</li>
+              <li>Letra y botones grandes, en modo claro u oscuro.</li>
+              <li>Pensada para el lector de pantalla.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para quien la cuida</h3>
+            <ul>
+              <li>Modo cuidador protegido con PIN.</li>
+              <li>Perfiles con su voz y el tamaño del tablero.</li>
+              <li>Pictogramas propios con una foto y tu voz.</li>
+              <li>Uso restringido para no salir de la app sin querer.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ancho">
+      <h2>Instalarla lleva un minuto</h2>
+      <p class="intro">Desde el móvil Android donde la vayas a usar.</p>
+      <ol class="pasos">
+        <li><span class="num" aria-hidden="true">1</span><strong>Descárgala</strong><p>Pulsa «Descargar para Android».</p></li>
+        <li><span class="num" aria-hidden="true">2</span><strong>Ábrela</strong><p>Toca el archivo. La primera vez, Android pide permiso para instalar apps desde el navegador: actívalo.</p></li>
+        <li><span class="num" aria-hidden="true">3</span><strong>Instálala</strong><p>Si Play Protect avisa de que es una app desconocida, pulsa «Instalar de todas formas».</p></li>
+      </ol>
+      <div class="nota">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+        <p>El aviso sale porque Pikto no está en Google Play. Si ya la tienes, instala la nueva versión encima: se conservan el PIN, los perfiles y los pictogramas propios. No funciona en iPhone.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ancho final">
+    <h2>¿Lo probamos?</h2>
+    <a class="descarga" href="Pikto.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      Descargar para Android
+    </a>
+    <div class="qr">
+      <img src="img/qr.svg" alt="Código QR de la dirección de esta página" width="112" height="112">
+      <p><strong>Desde el móvil</strong>Escanea el código con la cámara y descárgala allí.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ancho">
+    <img src="img/logo.svg" alt="" width="40" height="40">
+    <div>
+      <p>Pictogramas: Sergio Palao. Origen: <a href="https://arasaac.org">ARASAAC</a>. Licencia: CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).</p>
+      <p>Voces creadas con <a href="https://elevenlabs.io">ElevenLabs</a>: Sara Martin y Antonio. Letra del nombre: Titan One, de Rodrigo Fuenzalida (SIL Open Font License 1.1).</p>
+      <p>Pikto es un proyecto de clase, gratuito y sin fines comerciales.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tablero de prueba: suena la misma frase que en la app, con la voz elegida
+  const frase = document.getElementById("frase");
+  const tarjetas = document.querySelectorAll(".tarjeta");
+  const botonesVoz = document.querySelectorAll(".voces button");
+  let voz = "mujer";
+  let audio = null;
+  let sonando = null;
+
+  function callar() {
+    if (audio) { audio.pause(); audio = null; }
+    if (sonando) { sonando.classList.remove("suena"); sonando = null; }
+  }
+
+  function decir(tarjeta) {
+    callar();
+    frase.classList.add("cambia");
+    setTimeout(() => {
+      frase.textContent = "«" + tarjeta.dataset.f + "»";
+      frase.classList.remove("pista", "cambia");
+    }, 120);
+    sonando = tarjeta;
+    tarjeta.classList.add("suena");
+    audio = new Audio("audio/" + tarjeta.dataset.a + "_" + voz + ".mp3");
+    audio.addEventListener("ended", callar);
+    audio.addEventListener("error", callar);
+    audio.play().catch(callar);
+  }
+
+  tarjetas.forEach(t => t.addEventListener("click", () => decir(t)));
+  botonesVoz.forEach(b => b.addEventListener("click", () => {
+    voz = b.dataset.voz;
+    botonesVoz.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  }));
+</script>
+</body>
+</html>
